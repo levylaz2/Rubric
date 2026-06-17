@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Rubric</title>
+  </head>
+  <body>
+    <div class="page-container">
+      <header>
+        <h1>🐝 Rubric</h1>
+        <output id="score">Score: 0</output>
+        <output id="best-score">Best: 15</output>
+        <output id="word-counter">Word 1 of 10</output>
+      </header>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <main>
+        <!-- START SCREEN -->
+        <section id="start-screen" aria-label="Game setup">
+          <fieldset>
+            <legend>Difficulty</legend>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="easy"
+                name="difficulty"
+                value="easy"
+                checked
+              />
+              <label for="easy">Easy</label>
+
+              <input
+                type="radio"
+                id="medium"
+                name="difficulty"
+                value="medium"
+              />
+              <label for="medium">Medium</label>
+
+              <input type="radio" id="hard" name="difficulty" value="hard" />
+              <label for="hard">Hard</label>
+
+              <input
+                type="radio"
+                id="expert"
+                name="difficulty"
+                value="hardest"
+              />
+              <label for="expert">Expert</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Voice hint</legend>
+            <div class="radio-group">
+              <input
+                type="radio"
+                id="voice-on"
+                name="voice"
+                value="on"
+                checked
+              />
+              <label for="voice-on">On</label>
+              <input type="radio" id="voice-off" name="voice" value="off" />
+              <label for="voice-off">Off</label>
+            </div>
+          </fieldset>
+
+          <button type="button" id="start-button">Start Game</button>
+        </section>
+
+        <!-- GAME SCREEN -->
+        <section id="game-screen" aria-label="Gameplay" hidden>
+          <p id="hint-text" aria-label="word hint"></p>
+          <button type="button" id="hear-btn">🔊 Hear word</button>
+
+          <form id="answer-form">
+            <label for="answer-input"></label>
+            <input
+              id="answer-input"
+              type="text"
+              placeholder="Type spelling here"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit">Check</button>
+          </form>
+
+          <p id="feedback" role="status" aria-live="polite"></p>
+          <button type="button" id="next-btn" hidden>Next Word</button>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="result-screen" aria-labelledby="result-heading" hidden>
+          <h2 id="result-heading">Final score</h2>
+          <output id="final-score" aria-live="polite">0</output>
+          <p id="new-best">🏆 New best score!</p>
+          <button type="button" id="play-again-btn">Play again</button>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
